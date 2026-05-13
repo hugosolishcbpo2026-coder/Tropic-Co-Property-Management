@@ -1,0 +1,365 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   LUXURY DESIGN SYSTEM — TROPIC CO.
+   ============================================ */
+
+:root {
+  --c-abyss: #03070A;
+  --c-abyss-2: #06101A;
+  --c-emerald: #1FC07F;
+  --c-emerald-deep: #054028;
+  --c-gold: #E2BD44;
+  --c-gold-soft: #F4E7B5;
+  --c-coral: #FF4D1F;
+  --c-ivory: #F5F1E8;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--c-abyss);
+  color: var(--c-ivory);
+  font-family: 'Manrope', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ============================================
+   TYPOGRAPHY UTILITIES
+   ============================================ */
+.font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+.font-serif-luxe { font-family: 'Fraunces', Georgia, serif; }
+
+.text-gold-shimmer {
+  background: linear-gradient(
+    100deg,
+    #946A17 0%,
+    #E2BD44 30%,
+    #F4E7B5 50%,
+    #E2BD44 70%,
+    #946A17 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-text 6s linear infinite;
+}
+
+@keyframes shimmer-text {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.text-emerald-shimmer {
+  background: linear-gradient(
+    100deg,
+    #054028 0%,
+    #1FC07F 30%,
+    #B7F1D6 50%,
+    #1FC07F 70%,
+    #054028 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-text 7s linear infinite;
+}
+
+/* ============================================
+   GLASSMORPHISM
+   ============================================ */
+.glass {
+  background: rgba(10, 26, 38, 0.4);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(244, 231, 181, 0.08);
+}
+
+.glass-strong {
+  background: rgba(6, 16, 26, 0.6);
+  backdrop-filter: blur(40px) saturate(160%);
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  border: 1px solid rgba(244, 231, 181, 0.12);
+}
+
+.glass-gold {
+  background: rgba(228, 189, 68, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(228, 189, 68, 0.18);
+}
+
+/* ============================================
+   GRADIENT BORDERS
+   ============================================ */
+.border-gradient-gold {
+  position: relative;
+  background: linear-gradient(var(--c-abyss-2), var(--c-abyss-2)) padding-box,
+              linear-gradient(135deg, #946A17, #F4E7B5, #946A17) border-box;
+  border: 1px solid transparent;
+}
+
+.border-gradient-emerald {
+  position: relative;
+  background: linear-gradient(var(--c-abyss), var(--c-abyss)) padding-box,
+              linear-gradient(135deg, #054028, #1FC07F, #054028) border-box;
+  border: 1px solid transparent;
+}
+
+/* ============================================
+   GRAIN TEXTURE
+   ============================================ */
+.grain {
+  position: relative;
+}
+
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  opacity: 0.07;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  z-index: 1;
+}
+
+/* ============================================
+   LUXURY BUTTON
+   ============================================ */
+.btn-luxe {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-ivory);
+  background: transparent;
+  border: 1px solid rgba(228, 189, 68, 0.4);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-luxe::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #B98A24 0%, #E2BD44 50%, #F4E7B5 100%);
+  transform: translateY(100%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.btn-luxe:hover {
+  color: var(--c-abyss);
+  border-color: var(--c-gold);
+  box-shadow: 0 0 40px rgba(228, 189, 68, 0.4);
+}
+
+.btn-luxe:hover::before {
+  transform: translateY(0);
+}
+
+.btn-luxe-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-abyss);
+  background: linear-gradient(135deg, #B98A24 0%, #E2BD44 50%, #F4E7B5 100%);
+  border: 1px solid rgba(244, 231, 181, 0.6);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-luxe-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 100%
+  );
+  transition: left 0.8s ease;
+}
+
+.btn-luxe-primary:hover::after {
+  left: 100%;
+}
+
+.btn-luxe-primary:hover {
+  box-shadow: 0 0 60px rgba(228, 189, 68, 0.6), 0 0 100px rgba(228, 189, 68, 0.3);
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   DIAMOND PARTICLES
+   ============================================ */
+.diamond-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: linear-gradient(135deg, #F4E7B5, #E2BD44);
+  transform: rotate(45deg);
+  box-shadow: 0 0 20px rgba(228, 189, 68, 0.8), 0 0 40px rgba(228, 189, 68, 0.4);
+  pointer-events: none;
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  background: var(--c-abyss);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #B98A24, #054028);
+  border-radius: 4px;
+}
+
+::selection {
+  background: rgba(228, 189, 68, 0.3);
+  color: var(--c-ivory);
+}
+
+/* ============================================
+   SECTION DIVIDERS
+   ============================================ */
+.divider-luxe {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(228, 189, 68, 0.5) 50%,
+    transparent 100%
+  );
+}
+
+.divider-luxe::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  width: 8px;
+  height: 8px;
+  background: var(--c-gold);
+  box-shadow: 0 0 20px var(--c-gold);
+}
+
+/* ============================================
+   IMAGE TREATMENTS
+   ============================================ */
+.img-cinematic {
+  filter: brightness(0.75) contrast(1.1) saturate(1.05);
+  transition: filter 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.img-cinematic:hover {
+  filter: brightness(0.95) contrast(1.15) saturate(1.15);
+}
+
+/* ============================================
+   LOADER
+   ============================================ */
+.loader-bar {
+  background: linear-gradient(90deg, #054028, #1FC07F, #F4E7B5, #E2BD44, #054028);
+  background-size: 200% 100%;
+  animation: shimmer-text 2s linear infinite;
+}
+
+/* ============================================
+   MARQUEE
+   ============================================ */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+/* ============================================
+   FLOATING BLOB
+   ============================================ */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.blob-emerald {
+  background: radial-gradient(circle, rgba(31, 192, 127, 0.6), rgba(31, 192, 127, 0));
+}
+
+.blob-coral {
+  background: radial-gradient(circle, rgba(255, 77, 31, 0.5), rgba(255, 77, 31, 0));
+}
+
+.blob-gold {
+  background: radial-gradient(circle, rgba(228, 189, 68, 0.45), rgba(228, 189, 68, 0));
+}
+
+/* ============================================
+   ACCESSIBILITY — REDUCED MOTION
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
