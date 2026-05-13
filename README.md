@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Tropic Co. — Property Management
 
 > Elevated coastal living. Diamond-tier hospitality. Cinematic tropical escapes.
@@ -204,3 +205,7 @@ Defined in `tailwind.config.js` and `src/index.css`:
 ## ⚖️ License
 
 Crafted for Tropic Co. Use, adapt, and elevate.
+=======
+# Tropic-Co-Property-Management
+Tropic-Co-Property-Management
+>>>>>>> 8036a5da15397934280f7730be8f996749ec935d
